@@ -1,0 +1,23 @@
+server:
+  port: 8080
+
+spring:
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/appdb
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,info,metrics,prometheus"
+  endpoint:
+    health:
+      show-details: "when_authorized"
+  metrics:
+    tags:
+      application: spring-mongo-observability
+  prometheus:
+    metrics:
+      export:
+        enabled: true
